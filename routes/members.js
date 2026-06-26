@@ -13,13 +13,13 @@ const { query } = require("express");
 /* 作答區
 const members = ...;
 */
-const members = initialMembers;
+const members = [...initialMembers];
 
 // 2. 下一個新增會員要使用的 id
 /* 作答區
 let nextId = ...;
 */
-let nextId = 5;
+let nextId = initialMembers.length + 1;
 
 // 3. 兩個內部 helper 函式
 
@@ -169,7 +169,8 @@ router.delete("/:id", (req, res) => {
     if (memberIndex === -1) {
       return res.status(404).json({ error: "會員不存在" });
     }
-    return res.status(204).json(members[memberIndex]);
+    members.splice(memberIndex, 1);
+    return res.status(204).end();
   } catch (error) {
     return res.status(500).json({ error: "伺服器錯誤" });
   }
