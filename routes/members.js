@@ -45,6 +45,7 @@ function validateBody(body) { ... }
 function validateBody(body) {
   // 檢查是否為空物件、是否含指定欄位以及用some去檢查屬性值是否為 null 或 undefined
   if (
+    !body ||
     Object.keys(body).length === 0 ||
     !Object.hasOwn(body, "name") ||
     !Object.hasOwn(body, "level") ||
